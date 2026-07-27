@@ -73,6 +73,7 @@ Minego turns your PC into a Minecraft server host. Pick a version and a mod load
 **Requirements**
 
 - [Go](https://go.dev/dl/) 1.25+
+- [Node.js](https://nodejs.org/) 18+ (the UI is React/Vite; `wails build` compiles it automatically)
 - [Wails v2 CLI](https://wails.io/) — `go install github.com/wailsapp/wails/v2/cmd/wails@latest`
 - **Windows:** WebView2 (preinstalled on Windows 11)
 - **Linux:** `gcc`, `pkg-config`, GTK3 + WebKit2GTK dev packages (e.g. `libgtk-3-dev libwebkit2gtk-4.1-dev`)
@@ -114,10 +115,13 @@ internal/app            application services (orchestrate runtime + store)
 internal/ui             Wails binding layer — a lean shared kernel plus one
     servers  files  content  players  ops  playit  system   (package per domain)
 main.go                 composition root: wires store → runtime → app → ui
-frontend/dist           dark, dependency-free single-page UI (embedded)
+frontend/src            React + TypeScript UI (Vite), Feature-Sliced Design:
+    app  shared  entities  features  widgets  pages
 ```
 
-Stack: **Go**, **Wails v2**, pure-Go **SQLite** (`modernc.org/sqlite`), Modrinth & CurseForge APIs, Adoptium (Java), and the playit.gg agent. Stdlib-first.
+The frontend follows **Feature-Sliced Design + Clean Architecture**: `shared/lib/wails.ts` is the only boundary to the Go bindings, `entities/*` hold domain types + TanStack Query hooks, `features/*` are user actions, `widgets/*` compose UI, and `pages/*` are routed screens.
+
+Stack — **backend:** Go, Wails v2, pure-Go SQLite (`modernc.org/sqlite`), Modrinth & CurseForge APIs, Adoptium (Java), the playit.gg agent. **frontend:** React, TypeScript, TailwindCSS, shadcn/ui (Radix), TanStack Query, React Router, Framer Motion.
 
 ## Test
 

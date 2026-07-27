@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 22% 5%;
+    --foreground: 228 20% 91%;
+    --card: 230 15% 11%;
+    --card-foreground: 228 20% 91%;
+    --popover: 230 16% 10%;
+    --popover-foreground: 228 20% 91%;
+    --primary: 223 100% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 12% 16%;
+    --secondary-foreground: 228 20% 91%;
+    --muted: 230 12% 16%;
+    --muted-foreground: 225 9% 63%;
+    --accent: 250 100% 68%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 353 100% 68%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 14% 22%;
+    --input: 230 14% 24%;
+    --ring: 223 100% 68%;
+    --radius: 0.85rem;
+  }
+
+  .light {
+    --background: 226 34% 95%;
+    --foreground: 230 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 12%;
+    --secondary: 228 20% 92%;
+    --secondary-foreground: 230 25% 12%;
+    --muted: 228 20% 92%;
+    --muted-foreground: 225 8% 40%;
+    --border: 228 18% 84%;
+    --input: 228 18% 84%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+@layer components {
+  /* Glass panel — the Minego identity surface */
+  .glass {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.9);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.55);
+  }
+  .glass-strong {
+    background: hsl(var(--card) / 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border));
+  }
+}
+
+/* ---------- Stellar background ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(1200px 820px at 12% -12%, rgba(124, 92, 255, 0.2), transparent 60%),
+    radial-gradient(1000px 720px at 112% 18%, rgba(91, 140, 255, 0.18), transparent 55%),
+    radial-gradient(1100px 900px at 50% 128%, rgba(62, 207, 142, 0.07), transparent 60%),
+    hsl(var(--background));
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(1.6px 1.6px at 40px 60px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1.4px 1.4px at 130px 180px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 220px 90px, rgba(190, 210, 255, 0.8), transparent),
+    radial-gradient(1.7px 1.7px at 330px 260px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.1px 1.1px at 90px 300px, rgba(210, 190, 255, 0.7), transparent);
+  background-repeat: repeat;
+  background-size: 360px 360px, 300px 300px, 420px 420px, 500px 500px, 260px 260px;
+  animation: twinkle 7s ease-in-out infinite alternate, drift 200s linear infinite;
+}
+.light body::after {
+  opacity: 0.3;
+  filter: invert(1);
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.12);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

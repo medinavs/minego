@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minego</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 4 L28 11 L16 18 L4 11 Z" fill="#8aa6ff"/>
+          <path d="M4 11 L16 18 L16 30 L4 23 Z" fill="#5b8cff"/>
+          <path d="M28 11 L16 18 L16 30 L28 23 Z" fill="#6d5cf0"/>
+          <path d="M16 4 L28 11 L16 18 L4 11 Z" fill="none" stroke="#c2d0ff" stroke-width="0.7" stroke-linejoin="round" opacity="0.6"/>
+        </svg>
+        <span class="word">Minego</span>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="browse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.29 7 12 12l8.71-5"/><path d="M12 22V12"/></svg>
+          Browse Content
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          Settings
+        </button>
+      </nav>
+      <div class="sysinfo" id="sysinfo"></div>
+    </aside>
+
+    <main class="content">
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view active">
+        <header class="page-head">
+          <h1>Dashboard</h1>
+          <button class="btn" id="btn-import">⬇ Import Server</button>
+          <button class="btn primary" id="btn-create">＋ Create Server</button>
+        </header>
+        <div class="stats" id="stats"></div>
+        <h2 class="section-title">Servers</h2>
+        <div class="server-list" id="server-list"></div>
+      </section>
+
+      <!-- Browse content (global) -->
+      <section id="view-browse" class="view">
+        <header class="page-head"><h1>Browse Content</h1></header>
+        <form class="browse-filters" id="browse-form">
+          <input id="br-q" type="text" placeholder="Search mods, modpacks, resource packs, shaders…" />
+          <select id="br-type">
+            <option value="mod">Mods</option>
+            <option value="modpack">Modpacks</option>
+            <option value="plugin">Plugins</option>
+            <option value="resourcepack">Resource Packs</option>
+            <option value="shader">Shaders</option>
+          </select>
+          <select id="br-loader">
+            <option value="">Any loader</option>
+            <option value="fabric">Fabric</option>
+            <option value="forge">Forge</option>
+            <option value="neoforge">NeoForge</option>
+            <option value="quilt">Quilt</option>
+            <option value="paper">Paper</option>
+          </select>
+          <input id="br-mc" type="text" placeholder="MC version (e.g. 1.21.1)" style="max-width:150px" />
+          <select id="br-sort">
+            <option value="relevance">Relevance</option>
+            <option value="downloads">Most downloaded</option>
+            <option value="updated">Recently updated</option>
+            <option value="newest">Newest</option>
+          </select>
+          <button class="btn primary" type="submit">Search</button>
+        </form>
+        <form class="cf-fallback" id="cf-form">
+          <span class="cf-hint">CurseForge search blocked for your key? Install by Project ID:</span>
+          <input id="cf-id" type="text" placeholder="e.g. 238222 (on the project page → About Project)" />
+          <button class="btn" type="submit">Fetch from CurseForge</button>
+        </form>
+        <div class="content-list" id="browse-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="view-settings" class="view">
+        <header class="page-head"><h1>Settings</h1></header>
+        <div class="settings-form">
+          <label>Default RAM (MB) for new servers
+            <input id="set-ram" type="number" min="512" step="512" value="2048" />
+          </label>
+          <label>CurseForge API key <span class="muted">(optional — enables CurseForge search)</span>
+            <input id="set-cfkey" type="text" placeholder="paste your key from curseforge.com/console/keys" />
+          </label>
+          <label>Theme
+            <select id="set-theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+          </label>
+          <label>Data folder
+            <input id="set-datadir" type="text" readonly />
+          </label>
+          <button class="btn primary" id="set-save">Save settings</button>
+        </div>
+      </section>
+
+      <!-- Server detail / console -->
+      <section id="view-server" class="view">
+        <header class="page-head">
+          <button class="btn ghost" id="btn-back">← Back</button>
+          <h1 id="server-title">Server</h1>
+          <div class="spacer"></div>
+          <div class="actions" id="server-actions"></div>
+        </header>
+        <div class="server-meta" id="server-meta"></div>
+        <div class="metrics-strip" id="metrics-strip"></div>
+        <div class="crash-banner" id="crash-banner" hidden></div>
+        <div class="share" id="share"></div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="console">Console</button>
+          <button class="tab" data-tab="files">Files</button>
+          <button class="tab" data-tab="content">Add Content</button>
+          <button class="tab" data-tab="props">Properties</button>
+          <button class="tab" data-tab="worlds">Worlds</button>
+          <button class="tab" data-tab="players">Players</button>
+          <button class="tab" data-tab="backups">Backups</button>
+          <button class="tab" data-tab="tasks">Tasks</button>
+        </div>
+
+        <div class="tab-panel" id="tab-players">
+          <div class="fm-bar"><b>Online</b><div class="spacer"></div>
+            <input id="player-add" type="text" placeholder="player name" style="width:180px" />
+            <button class="btn" id="player-whitelist">＋ Whitelist</button>
+            <button class="btn" id="player-op">＋ Op</button>
+          </div>
+          <div class="world-list" id="player-list"></div>
+          <h2 class="section-title">Whitelist</h2><div class="chips" id="whitelist-chips"></div>
+          <h2 class="section-title">Operators</h2><div class="chips" id="ops-chips"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-content">
+          <form class="fm-bar" id="content-form">
+            <input id="content-q" type="text" placeholder="Search mods, plugins, resource packs…" autocomplete="off" style="flex:1" />
+            <select id="content-type">
+              <option value="mod">Mods</option>
+              <option value="plugin">Plugins</option>
+              <option value="resourcepack">Resource Packs</option>
+              <option value="shader">Shaders</option>
+              <option value="modpack">Modpacks</option>
+            </select>
+            <button class="btn primary" type="submit">Search</button>
+          </form>
+          <div class="content-list" id="content-list"></div>
+        </div>
+
+        <div class="tab-panel active" id="tab-console">
+          <div class="fm-bar">
+            <input id="console-search" type="text" placeholder="Filter lines…" style="width:200px" />
+            <div class="spacer"></div>
+            <button class="btn" id="console-copy">⧉ Copy</button>
+            <button class="btn" id="console-download">⬇ Logs</button>
+            <button class="btn" id="console-clear">🗑 Clear</button>
+          </div>
+          <div class="console" id="console"></div>
+          <form class="cmd-bar" id="cmd-form">
+            <input id="cmd-input" type="text" placeholder="Type a command (e.g. say hello) and press Enter" autocomplete="off" />
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+
+        <div class="tab-panel" id="tab-files">
+          <div class="fm-bar">
+            <span class="crumb" id="fm-crumb"></span>
+            <div class="spacer"></div>
+            <button class="btn" id="fm-newfile">＋ File</button>
+            <button class="btn" id="fm-newfolder">＋ Folder</button>
+            <button class="btn" id="fm-upload">⬆ Upload</button>
+            <button class="btn" id="fm-refresh">⟳</button>
+          </div>
+          <div class="fm-list" id="fm-list"></div>
+          <div class="fm-editor" id="fm-editor" hidden>
+            <div class="fm-editor-head"><span id="fm-editing"></span><div class="spacer"></div>
+              <button class="btn primary" id="fm-save">Save</button>
+              <button class="btn ghost" id="fm-close">Close</button>
+            </div>
+            <textarea id="fm-text" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-props">
+          <div class="props-form" id="props-form"></div>
+          <div class="fm-bar"><div class="spacer"></div><button class="btn primary" id="props-save">Save properties</button></div>
+        </div>
+
+        <div class="tab-panel" id="tab-backups">
+          <div class="fm-bar"><b>Backups</b><span class="muted">&nbsp;keeps the last 10</span><div class="spacer"></div><button class="btn primary" id="backup-create">＋ Create Backup</button></div>
+          <div class="world-list" id="backup-list"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-tasks">
+          <form class="task-form" id="task-form">
+            <select id="task-action">
+              <option value="restart">Restart</option>
+              <option value="backup">Backup</option>
+              <option value="stop">Stop</option>
+              <option value="start">Start</option>
+              <option value="command">Run command</option>
+            </select>
+            <input id="task-cron" type="text" placeholder="Cron, e.g. 0 4 * * *  or  @every 6h" value="0 4 * * *" />
+            <input id="task-cmd" type="text" placeholder="command (for Run command)" hidden />
+            <button class="btn primary" type="submit">Add task</button>
+          </form>
+          <p class="muted" style="font-size:12px;margin-bottom:12px">Cron: <code>min hour day month weekday</code>. Examples: <code>0 4 * * *</code> = 4 AM daily · <code>@every 6h</code> · <code>*/30 * * * *</code> = every 30 min.</p>
+          <div class="world-list" id="task-list"></div>
+        </div>
+
+        <div class="tab-panel" id="tab-worlds">
+          <div class="fm-bar"><b>Worlds</b><div class="spacer"></div><button class="btn" id="world-import">⬆ Import .zip</button></div>
+          <div class="world-list" id="world-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create wizard modal -->
+  <div class="modal-backdrop" id="wizard" hidden>
+    <div class="modal">
+      <h2>Create a Server</h2>
+      <label>Server name
+        <input id="w-name" type="text" placeholder="My Server" value="My Server" />
+      </label>
+      <div class="row">
+        <label>Minecraft version
+          <select id="w-version"></select>
+        </label>
+        <label>Software
+          <select id="w-type">
+            <option value="vanilla">Vanilla</option>
+            <option value="paper">Paper</option>
+            <option value="purpur">Purpur</option>
+            <option value="fabric">Fabric</option>
+            <option value="quilt">Quilt</option>
+            <option value="forge">Forge</option>
+            <option value="neoforge">NeoForge</option>
+            <option value="spigot">Spigot (needs JDK+git)</option>
+          </select>
+        </label>
+      </div>
+      <label>RAM (MB)
+        <input id="w-ram" type="number" min="512" step="512" value="2048" />
+      </label>
+      <p class="hint" id="w-status"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="w-cancel">Cancel</button>
+        <button class="btn primary" id="w-create">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instance picker (install target) -->
+  <div class="modal-backdrop" id="picker" hidden>
+    <div class="modal">
+      <h2 id="picker-title">Install into…</h2>
+      <div id="picker-body"></div>
+      <div class="modal-actions"><button class="btn ghost" id="picker-cancel">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- Global download status bar -->
+  <div id="downloads" class="downloads" hidden>
+    <div class="dl-head">
+      <span class="spin"></span>
+      <span id="dl-title">Downloads</span>
+      <div class="spacer"></div>
+      <button id="dl-toggle" class="dl-toggle" title="Collapse">▾</button>
+    </div>
+    <div id="dl-list" class="dl-list"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "minego",
+  "outputfilename": "Minego",
+  "frontend:install": "",
+  "frontend:build": "",
+  "frontend:dev:watcher": "",
+  "wailsjsdir": "./frontend",
+  "author": {
+    "name": "Minego"
+  },
+  "info": {
+    "productName": "Minego",
+    "comments": "Self-hosted Minecraft server manager"
+  }
+}

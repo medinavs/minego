@@ -25,3 +25,4 @@ desktop.ini
 *.log
 .env
 .env.local
+ROADMAP.md
